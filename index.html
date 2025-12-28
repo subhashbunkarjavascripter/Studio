@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Perfect Studio | Full Professional Experience</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        :root {
+            --accent: #c7a47b; /* Premium Gold */
+            --dark: #0a0a0a;
+            --soft-dark: #161616;
+            --white: #ffffff;
+            --gray: #888;
+            --muted: #bdb4a3;
+            --card-bg: #0f0f0f;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background: var(--dark); color: var(--white); overflow-x: hidden; line-height: 1.6; }
+
+        /* --- 1. NAVIGATION --- */
+        nav {
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+            padding: 30px 5%; display: flex; justify-content: space-between; align-items: center;
+            transition: 0.5s;
+        }
+        nav.scrolled { background: rgba(10,10,10,0.95); padding: 15px 5%; backdrop-filter: blur(10px); border-bottom: 1px solid #222; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: white; text-decoration: none; }
+        .logo span { color: var(--accent); }
+        .nav-links a { margin-left: 30px; text-decoration: none; color: white; font-size: 13px; text-transform: uppercase; letter-spacing: 2px; transition: 0.3s; }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* --- 2. HERO SECTION --- */
+        .hero {
+            height: 100vh; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+            url('https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=2071') center/cover fixed;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+        }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 10vw, 7rem); line-height: 1; margin-bottom: 20px; font-style: italic; }
+        .hero p { font-size: 1.2rem; letter-spacing: 5px; color: var(--accent); margin-bottom: 40px; }
+        
+        /* --- BUTTONS --- */
+        .btn { padding: 18px 45px; border-radius: 50px; text-decoration: none; font-weight: 700; text-transform: uppercase; font-size: 12px; transition: 0.4s; display: inline-block; cursor: pointer; border: none; }
+        .btn-gold { background: var(--accent); color: var(--dark); }
+        .btn-gold:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(199, 164, 123, 0.4); }
+
+        /* --- 3. STATS --- */
+        .stats { background: var(--soft-dark); display: flex; flex-wrap: wrap; justify-content: space-around; padding: 80px 5%; text-align: center; }
+        .stat-box h2 { font-size: 3.5rem; color: var(--accent); font-family: 'Playfair Display'; }
+        .stat-box p { color: var(--gray); text-transform: uppercase; letter-spacing: 2px; font-size: 11px; }
+
+        /* --- 4. ABOUT --- */
+        .section { padding: 120px 5%; }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        .about-img img { width: 100%; border-radius: 20px; filter: grayscale(100%); transition: 0.5s; }
+        .about-img:hover img { filter: grayscale(0%); }
+        .section-title { margin-bottom: 50px; }
+        .section-title h2 { font-family: 'Playfair Display', serif; font-size: 3.5rem; margin-bottom: 10px; }
+        .section-title .line { width: 60px; height: 3px; background: var(--accent); }
+
+        /* --- 5. SERVICES --- */
+        .services {
+            background: linear-gradient(180deg, rgba(10,10,10,0.98), rgba(12,12,12,0.98));
+            padding: 80px 5%;
+        }
+
+        .section-title { margin-bottom: 40px; }
+        .section-title h2 { font-family: 'Playfair Display', serif; font-size: 2.6rem; margin-bottom: 8px; color: var(--white); }
+        .section-title .line { width: 60px; height: 3px; background: var(--accent); margin-top: 10px; }
+
+        .s-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            align-items: stretch;
+            margin-top: 28px;
+        }
+
+        .s-card {
+            background: linear-gradient(180deg, rgba(20,20,20,0.9), rgba(16,16,16,0.9));
+            border: 1px solid rgba(255,255,255,0.03);
+            padding: 34px 26px;
+            border-radius: 16px;
+            text-align: left;
+            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .s-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            border-color: rgba(199,164,123,0.12);
+        }
+
+        .s-card .icon {
+            width: 68px;
+            height: 68px;
+            border-radius: 12px;
+            background: linear-gradient(180deg, rgba(199,164,123,0.12), rgba(199,164,123,0.05));
+            display: grid;
+            place-items: center;
+            color: var(--accent);
+            font-size: 26px;
+            flex-shrink: 0;
+        }
+
+        .s-card h3 {
+            font-size: 1.25rem;
+            margin: 0;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .s-card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 6px; flex-grow: 1; }
+
+        .s-card .meta { color: var(--gray); font-size: 0.85rem; margin-top: 6px; }
+
+        .s-card .cta-row { display: flex; gap: 12px; align-items: center; margin-top: 12px; }
+        .btn-ghost {
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid rgba(199,164,123,0.14);
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: var(--dark);
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* --- 6. PORTFOLIO (MASONRY) --- */
+        .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .p-item { position: relative; overflow: hidden; border-radius: 12px; }
+        .p-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.8s ease; }
+        .p-item:hover img { transform: scale(1.08); filter: brightness(0.6); }
+
+        /* overlay text centered, professional gold on hover */
+        .p-overlay {
+            position: absolute;
+            inset: auto 0 0 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 18px;
+            background: linear-gradient(0deg, rgba(5,5,5,0.72), rgba(5,5,5,0.18));
+            color: rgba(255,255,255,0.9);
+            font-weight: 700;
+            text-align: center;
+            transform: translateY(20px);
+            transition: color 0.35s ease, transform 0.4s ease, opacity 0.4s ease;
+            opacity: 0;
+        }
+        .p-item:hover .p-overlay { opacity: 1; transform: translateY(0); color: var(--accent); }
+
+        /* caption / text under image center aligned */
+        .p-caption { text-align: center; color: var(--muted); margin-top: 12px; font-size: 0.95rem; }
+
+        /* --- 7. PRICING --- */
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .p-card { background: var(--soft-dark); padding: 50px 30px; border-radius: 25px; text-align: center; border: 1px solid #222; }
+        .p-card.popular { border: 2px solid var(--accent); transform: scale(1.05); }
+        .p-card h3 { color: var(--accent); margin-bottom: 20px; font-size: 1.8rem; }
+        .p-card .price { font-size: 3rem; font-weight: 700; margin-bottom: 30px; }
+        .p-card ul { list-style: none; color: var(--gray); margin-bottom: 40px; line-height: 2.5; }
+
+        /* --- 8. PROCESS --- */
+        .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; align-items: start; }
+        .process-card {
+            padding: 22px;
+            border-radius: 12px;
+            background: linear-gradient(180deg, rgba(18,18,18,0.96), rgba(12,12,12,0.96));
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.03);
+        }
+        .process-card h4 { color: var(--white); margin-bottom: 8px; }
+        .process-card p { color: var(--muted); font-size: 0.95rem; }
+
+        @media (max-width: 1100px) {
+            .process-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .process-grid { grid-template-columns: 1fr; }
+        }
+
+        /* --- 9. TESTIMONIALS --- */
+        .testi-card { background: var(--soft-dark); padding: 40px; border-radius: 20px; text-align: center; max-width: 800px; margin: 0 auto; }
+        .testi-card img { width: 80px; height: 80px; border-radius: 50%; margin-bottom: 20px; border: 2px solid var(--accent); }
+
+        /* --- 10. FAQ --- */
+        .faq-container { max-width: 800px; margin: 0 auto; }
+        .faq-item { background: var(--soft-dark); margin-bottom: 15px; padding: 25px; border-radius: 12px; cursor: pointer; }
+        .faq-item h4 { display: flex; justify-content: space-between; align-items: center; }
+
+        /* --- 11. CONTACT --- */
+        .contact-box { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; background: var(--soft-dark); padding: 60px; border-radius: 30px; }
+        input, select, textarea { width: 100%; padding: 18px; background: var(--dark); border: 1px solid #333; color: white; border-radius: 12px; margin-bottom: 20px; outline: none; }
+        input:focus { border-color: var(--accent); }
+
+        /* --- FOOTER --- */
+        footer { padding: 80px 5% 30px; border-top: 1px solid #222; text-align: center; }
+        .socials { margin: 30px 0; }
+        .socials a { color: white; margin: 0 15px; font-size: 22px; transition: 0.3s; }
+        .socials a:hover { color: var(--accent); }
+
+        /* --- WHATSAPP --- */
+        .wa-float { position: fixed; bottom: 30px; right: 30px; background: #25d366; width: 65px; height: 65px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 35px; color: white; z-index: 2000; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+
+        @media (max-width: 992px) {
+            .nav-links { display: none; }
+            .about-grid, .contact-box { grid-template-columns: 1fr; }
+            .p-card.popular { transform: scale(1); }
+        }
+        @media (max-width: 600px) {
+            nav { padding: 18px 5%; }
+            .s-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: clamp(2rem, 12vw, 3rem); }
+            .btn { padding: 12px 18px; }
+        }
+
+        /* --- A11Y & SEO --- */
+        [role="article"] { transition: transform 0.4s; }
+        [role="article"]:hover { transform: translateY(-5px); }
+        [aria-label] { position: relative; }
+        [aria-label]::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+        [aria-label="Services grid"] { margin-top: 40px; }
+        .studio-features, .packages { padding: 80px 5%; }
+        .features-list, .packages-grid { display: grid; gap: 40px; }
+        .features-list { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+        .bullet { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; display: inline-block; margin-right: 10px; }
+        .gear-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
+        .pkg { background: var(--dark); padding: 30px 20px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.1); transition: transform 0.3s; }
+        .pkg:hover { transform: translateY(-5px); }
+
+        /* --- Packages: professional card redesign --- */
+        .packages-grid {
+            display: flex;
+            gap: 24px;
+            justify-content: space-between;
+            align-items: stretch;
+        }
+
+        .pkg {
+            flex: 1 1 0;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(180deg, rgba(22,22,22,0.96), rgba(12,12,12,0.96));
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: 16px;
+            padding: 22px;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+            min-height: 330px;
+        }
+        .pkg:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 28px 60px rgba(0,0,0,0.6);
+            border-color: rgba(199,164,123,0.12);
+        }
+
+        /* Ribbon / badge for popular plan */
+        .pkg.popular::before {
+            content: "Most Popular";
+            position: absolute;
+            top: 14px;
+            right: -48px;
+            transform: rotate(30deg);
+            background: linear-gradient(90deg, rgba(212,175,55,1), rgba(183,134,11,1));
+            color: #111;
+            font-weight: 800;
+            padding: 8px 72px;
+            font-size: 12px;
+            box-shadow: 0 8px 20px rgba(181,135,12,0.18);
+        }
+
+        .pkg-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+        .pkg h3 {
+            color: var(--white);
+            font-size: 1.05rem;
+            margin: 0;
+            letter-spacing: -0.2px;
+            font-weight: 800;
+        }
+        .pkg .sub { color: var(--muted); font-size: 0.85rem; margin-top: 6px; }
+
+        .price-block {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin: 12px 0 18px;
+        }
+        .price {
+            font-size: 2.1rem;
+            font-weight: 900;
+            color: var(--white);
+            letter-spacing: -1px;
+        }
+        .price-small { color: var(--muted); font-size: 0.9rem; }
+
+        .pkg-features {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            color: var(--muted);
+            display: grid;
+            gap: 10px;
+            flex-grow: 1;
+        }
+        .pkg-features li {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            font-size: 0.95rem;
+        }
+        .pkg-features li i {
+            color: var(--accent);
+            background: rgba(199,164,123,0.08);
+            padding: 6px;
+            border-radius: 6px;
+            width: 28px;
+            height: 28px;
+            display: grid;
+            place-items: center;
+        }
+
+        .pkg-cta {
+            margin-top: 18px;
+            display: flex;
+            gap: 12px;
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid rgba(199,164,123,0.18);
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-weight: 800;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+        .btn-cta {
+            background: linear-gradient(90deg, rgba(212,175,55,1), rgba(183,134,11,1));
+            color: var(--dark);
+            border: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(181,135,12,0.12);
+        }
+
+        /* --- WHY CHOOSE (redesign) --- */
+.why-section {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 36px;
+  align-items: center;
+  padding: 60px 5%;
+}
+.why-intro h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.6rem;
+  margin-bottom: 12px;
+  color: var(--white);
+}
+.why-intro p {
+  color: var(--muted);
+  margin-bottom: 20px;
+  max-width: 520px;
+  line-height: 1.6;
+}
+.why-cta { display:flex; gap:12px; margin-top:10px; }
+.why-cta .btn-cta { padding: 12px 20px; border-radius: 10px; font-weight: 800; }
+
+/* feature cards grid */
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+.why-card {
+  background: linear-gradient(180deg, rgba(20,20,20,0.96), rgba(12,12,12,0.96));
+  border: 1px solid rgba(199,164,123,0.06);
+  border-left: 4px solid rgba(199,164,123,0.06);
+  padding: 18px;
+  border-radius: 12px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  transition: transform 0.36s cubic-bezier(.2,.9,.2,1), box-shadow 0.36s;
+  cursor: default;
+}
+.why-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 22px 50px rgba(0,0,0,0.6);
+  border-left-color: var(--accent);
+}
+.why-card .w-icon {
+  width:56px; height:56px; border-radius:10px;
+  display:grid; place-items:center;
+  background: linear-gradient(180deg, rgba(199,164,123,0.09), rgba(199,164,123,0.03));
+  color: var(--accent); font-size:18px;
+  flex-shrink:0;
+}
+.why-card h4 { margin:0; font-size:1.05rem; color:var(--white); font-weight:800; }
+.why-card p { margin:6px 0 0; color:var(--muted); font-size:0.95rem; line-height:1.5; }
+
+/* responsive */
+@media (max-width: 992px) {
+  .why-section { grid-template-columns: 1fr; padding: 36px 5%; }
+  .why-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .why-grid { grid-template-columns: 1fr; gap:12px; }
+  .why-intro h2 { font-size: 1.8rem; }
+}
+
+/* keep animate helper if not already present */
+.animate-on-scroll { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(.2,.9,.2,1); }
+.animate-on-scroll.in-view { opacity: 1; transform: none; }
+
+    /* Gallery: larger, professional cards */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 24px;
+      align-items: start;
+      margin-top: 20px;
+    }
+
+    .p-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(10,10,10,0.6), rgba(8,8,8,0.4));
+      border: 1px solid rgba(255,255,255,0.04);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+      transition: transform 0.45s cubic-bezier(.2,.9,.2,1), box-shadow 0.45s;
+    }
+    .p-item:hover { transform: translateY(-8px); box-shadow: 0 32px 80px rgba(0,0,0,0.7); }
+
+    .p-item img {
+      width: 100%;
+      height: 420px;               /* larger card height */
+      object-fit: cover;
+      display: block;
+      transition: transform 0.9s ease, filter 0.6s ease;
+    }
+    .p-item:hover img { transform: scale(1.06); filter: brightness(0.7); }
+
+    /* overlay: gold text on hover (professional) */
+    .p-overlay {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 22px;
+      background: linear-gradient(0deg, rgba(6,6,6,0.78), rgba(6,6,6,0.18));
+      color: rgba(255,255,255,0.95);
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-align: center;
+      transform: translateY(22px);
+      opacity: 0;
+      transition: transform 0.35s ease, opacity 0.35s ease, color 0.35s;
+    }
+    .p-item:hover .p-overlay { opacity: 1; transform: translateY(0); color: var(--accent); }
+
+    .p-caption {
+      text-align: center;
+      color: var(--muted);
+      margin-top: 12px;
+      font-size: 0.98rem;
+    }
+
+    /* Responsive smaller heights */
+    @media (max-width: 1100px) {
+      .p-item img { height: 360px; }
+    }
+    @media (max-width: 700px) {
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .p-item img { height: 300px; }
+    }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <a href="#" class="logo">PIXEL<span>PERFECT.</span></a>
+        <div class="nav-links">
+            <a href="#about">Studio</a>
+            <a href="#work">Portfolio</a>
+            <a href="#services">Services</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p>PREMIUM PHOTOGRAPHY STUDIO</p>
+            <h1>Art of <br>Storytelling.</h1>
+            <a href="#work" class="btn btn-gold">View Gallery</a>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stat-box"><h2>15+</h2><p>Years in Rewa</p></div>
+        <div class="stat-box"><h2>1.2k</h2><p>Events Captured</p></div>
+        <div class="stat-box"><h2>50k</h2><p>Shots Clicked</p></div>
+        <div class="stat-box"><h2>20+</h2><p>Pro Artists</p></div>
+    </section>
+
+    <section class="section" id="about">
+        <div class="about-grid">
+            <div class="about-img"><img src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?q=80&w=800"></div>
+            <div class="about-text">
+                <div class="section-title">
+                    <h2>The Visionary.</h2>
+                    <div class="line"></div>
+                </div>
+                <p style="color:var(--gray); margin-bottom: 20px;">Hamara maanna hai ki har photo ek emotion hai. Pixel Perfect Studio Rewa mein pichle 15 saalon se ek standard maintain kar raha hai jahan quality se kabhi samjhauta nahi hota.</p>
+                <p style="color:var(--gray); margin-bottom: 30px;">Aapki shaadi ho, ya aapka pehla professional shoot—hum use ek cinematic experience banate hain.</p>
+                <a href="#contact" class="btn btn-gold">Know More</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section services" id="services">
+        <div class="section-title" style="text-align: left;">
+            <h2>Our Expertise</h2>
+            <div class="line"></div>
+            <p style="color:var(--muted); margin-top:12px; max-width:720px;">Cinematic visuals, precise lighting and storytelling — humari team har project ko bespoke approach se handle karti hai. Below are our core specialties.</p>
+        </div>
+
+        <div class="s-grid" aria-label="Services grid">
+            <div class="s-card" role="article">
+                <div style="display:flex;gap:16px;align-items:center;">
+                    <div class="icon"><i class="fas fa-camera-retro"></i></div>
+                    <div>
+                        <h3>Wedding & Candid</h3>
+                        <p>Full-day wedding coverage, candid storytelling, cinematic highlights and multi-camera setups to capture every emotion.</p>
+                    </div>
+                </div>
+                <div class="meta">Packages, albums, and on-location pre-shoots available.</div>
+                <div class="cta-row">
+                    <button class="btn-primary" onclick="location.href='#pricing'">View Packages</button>
+                    <button class="btn-ghost" onclick="location.href='#contact'">Book Consultation</button>
+                </div>
+            </div>
+
+            <div class="s-card" role="article">
+                <div style="display:flex;gap:16px;align-items:center;">
+                    <div class="icon"><i class="fas fa-video"></i></div>
+                    <div>
+                        <h3>Films & Highlights</h3>
+                        <p>Cinematic films, teaser edits, and social-ready videos shot with professional gimbals, drones and color graded for impact.</p>
+                    </div>
+                </div>
+                <div class="meta">Drone & multi-lens coverage on request.</div>
+                <div class="cta-row">
+                    <button class="btn-primary" onclick="location.href='#contact'">Request Quote</button>
+                    <button class="btn-ghost" onclick="location.href='#work'">Watch Reels</button>
+                </div>
+            </div>
+
+            <div class="s-card" role="article">
+                <div style="display:flex;gap:16px;align-items:center;">
+                    <div class="icon"><i class="fas fa-portrait"></i></div>
+                    <div>
+                        <h3>Fashion & Commercial</h3>
+                        <p>High-end fashion shoots, lookbooks, and product photography with creative lighting and retouch-ready delivery.</p>
+                    </div>
+                </div>
+                <div class="meta">Studio and on-location options; model casting assistance available.</div>
+                <div class="cta-row">
+                    <button class="btn-primary" onclick="location.href='#contact'">Inquire</button>
+                    <button class="btn-ghost" onclick="location.href='#work'">View Portfolio</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="studio-features" aria-label="Studio features">
+        <div class="features-list">
+            <h3 style="margin-bottom:12px;">Why Choose Pixel Perfect</h3>
+            <ul>
+                <li><div class="bullet">A</div><div><strong>Art & Technical Excellence:</strong> Cinematic framing, advanced lighting and meticulous post-production.</div></li>
+                <li><div class="bullet">B</div><div><strong>Transparent Pricing:</strong> Clear packages, no hidden charges, flexible add-ons.</div></li>
+                <li><div class="bullet">C</div><div><strong>Fast Delivery:</strong> Standard turnaround times and optional express delivery.</div></li>
+                <li><div class="bullet">D</div><div><strong>Trusted Team:</strong> Experienced photographers, editors and DOPs with 15+ years.</div></li>
+            </ul>
+        </div>
+
+        <div class="equipment">
+            <h4>Key Equipment & Studio Facilities</h4>
+            <div class="gear-grid">
+                <div>Full-frame Cinema & Stills Cameras (Sony/Canon)</div>
+                <div>Professional lighting kits (Profoto, Godox)</div>
+                <div>Gimbals & Motion Rigs for cinematic moves</div>
+                <div>Drone (licensed) for aerial shots</div>
+                <div>In-house studio with cyclorama & makeup station</div>
+                <div>High-speed tethered capture & color grading suite</div>
+            </div>
+        </div>
+    </section>
+ 
+    <section class="section" id="work">
+        <div class="section-title">
+            <h2>Gallery</h2>
+            <div class="line"></div>
+            <p style="color:var(--muted); margin-top:12px; max-width:720px;">Selected studio & on-location work — cinematic frames and product detail shots.</p>
+        </div>
+
+        <div class="portfolio-grid">
+            <div class="p-item animate-on-scroll">
+                <img src="https://images.unsplash.com/photo-1722952934708-749c22eb2e58?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjN8fGluZGlhbiUyMHdlZGRpbmd8ZW58MHx8MHx8fDA%3D" alt="Studio portrait">
+                <div class="p-overlay">Studio Portrait — Controlled Lighting</div>
+                <div class="p-caption">Portrait Session</div>
+            </div>
+
+            <div class="p-item animate-on-scroll">
+                <img src="https://images.unsplash.com/photo-1665960211002-0ecf92bed0ac?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NjN8fGluZGlhbiUyMHdlZGRpbmd8ZW58MHx8MHx8fDA%3D" alt="Cinematic wedding">
+                <div class="p-overlay">Cinematic Wedding — Storytelling Frames</div>
+                <div class="p-caption">Wedding Highlights</div>
+            </div>
+
+            <div class="p-item animate-on-scroll">
+                <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=1600" alt="Product photography">
+                <div class="p-overlay">Product Shoot — Clean Lighting & Retouch</div>
+                <div class="p-caption">Commercial / Product</div>
+            </div>
+
+            <div class="p-item animate-on-scroll">
+                <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1600" alt="Fashion editorial">
+                <div class="p-overlay">Fashion Editorial — Creative Direction</div>
+                <div class="p-caption">Fashion & Lookbook</div>
+            </div>
+
+            <div class="p-item animate-on-scroll">
+                <img src="https://plus.unsplash.com/premium_photo-1661853413809-6be6bed796d9?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mzd8fFN0dWRpbyUyMFNldHVwJTIwJUUyJTgwJTk0JTIwUHJvZmVzc2lvbmFsJTIwR2VhcnxlbnwwfHwwfHx8MA%3D%3D" alt="Studio lighting setup">
+                <div class="p-overlay">Studio Setup — Professional Gear</div>
+                <div class="p-caption">Studio Facilities</div>
+            </div>
+
+            <div class="p-item animate-on-scroll">
+                <img src="https://plus.unsplash.com/premium_photo-1669796404131-36bdea5025fa?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NTZ8fEFlcmlhbCUyMCUyNiUyMExvY2F0aW9uJTIwJUUyJTgwJTk0JTIwRHJvbmUlMjBDb3ZlcmFnZXxlbnwwfHwwfHx8MA%3D%3D" alt="Aerial / drone sample">
+                <div class="p-overlay">Aerial & Location — Drone Coverage</div>
+                <div class="p-caption">Drone Shots</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="pricing" style="background:var(--soft-dark)">
+        <div class="section-title" style="text-align: center;">
+            <h2 style="margin: 0 auto;">Investment Plans.</h2>
+            <div class="line" style="margin: 20px auto;"></div>
+        </div>
+        <div class="pricing-grid">
+            <div class="p-card">
+                <h3>Portrait</h3>
+                <div class="price">₹5,000</div>
+                <ul><li>2 Hour Session</li><li>15 Edited Photos</li><li>Digital Delivery</li><li>1 Location</li></ul>
+                <a href="#contact" class="btn btn-gold">Book Now</a>
+            </div>
+            <div class="p-card popular">
+                <h3>Wedding Gold</h3>
+                <div class="price">₹55,000</div>
+                <ul><li>Full Event Coverage</li><li>Cinematic Teaser</li><li>Premium Photo Album</li><li>Drone Shots Included</li></ul>
+                <a href="#contact" class="btn btn-gold">Most Popular</a>
+            </div>
+            <div class="p-card">
+                <h3>Commercial</h3>
+                <div class="price">₹15,000</div>
+                <ul><li>Product Shoot</li><li>High Res Images</li><li>Full Rights</li><li>Studio Setting</li></ul>
+                <a href="#contact" class="btn btn-gold">Inquire</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="process">
+        <div class="section-title">
+            <h2>Our Process</h2>
+            <div class="line"></div>
+        </div>
+
+        <div class="process-grid">
+            <div class="process-card animate-on-scroll">
+                <h4>1. Consultation</h4>
+                <p>Understand brief, mood & logistics. Personalized plan for each shoot.</p>
+            </div>
+            <div class="process-card animate-on-scroll">
+                <h4>2. Pre-Production</h4>
+                <p>Location recce, props, styling and timeline planning with crew allocation.</p>
+            </div>
+            <div class="process-card animate-on-scroll">
+                <h4>3. Shoot Day</h4>
+                <p>Professional lighting, multi-camera capture and on-set direction for best frames.</p>
+            </div>
+            <div class="process-card animate-on-scroll">
+                <h4>4. Delivery</h4>
+                <p>Color grading, retouching and fast digital delivery with optional albums & prints.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background:var(--soft-dark)">
+        <div class="testi-card">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg">
+            <p>"Rewa mein isse behtar studio nahi mil sakta. Hamari shaadi ki videos dekh kar sab hairan reh gaye. Pixel Perfect is the best!"</p>
+            <h4 style="color:var(--accent); margin-top:20px;">- Aditi & Rahul</h4>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-title" style="text-align: center;"><h2>Common Questions.</h2><div class="line" style="margin: 20px auto;"></div></div>
+        <div class="faq-container">
+            <div class="faq-item"><h4>Do you travel for shoots? <i class="fas fa-chevron-down"></i></h4></div>
+            <div class="faq-item"><h4>How long for delivery? <i class="fas fa-chevron-down"></i></h4></div>
+            <div class="faq-item"><h4>What equipment do you use? <i class="fas fa-chevron-down"></i></h4></div>
+        </div>
+    </section>
+
+    <section class="section" id="contact">
+        <div class="contact-box">
+            <div>
+                <h2>Book Your <br><span style="color:var(--accent)">Masterpiece.</span></h2>
+                <p style="margin: 30px 0; color:var(--gray);">Civil Lines, Rewa, Madhya Pradesh. <br>Hafton pehle booking karein taaki hum aapka slot reserve kar saken.</p>
+                <p><strong>Call:</strong> +91 98XXX XXXXX</p>
+                <div class="socials">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <form>
+                <input type="text" placeholder="Full Name">
+                <input type="email" placeholder="Email Address">
+                <select><option>Select Event</option><option>Wedding</option><option>Fashion</option></select>
+                <textarea rows="5" placeholder="Tell us about your event..."></textarea>
+                <button class="btn btn-gold" style="width:100%">Submit Request</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="logo">PIXEL<span>PERFECT.</span></div>
+        <p style="color:var(--gray); margin-top: 15px;">© 2025 Pixel Perfect Studio | Rewa's No. 1 Photography</p>
+    </footer>
+
+    <a href="https://wa.me/91XXXXXXXXXX" class="wa-float"><i class="fab fa-whatsapp"></i></a>
+
+    <script>
+        // Navbar Scroll Logic
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            window.scrollY > 50 ? nav.classList.add('scrolled') : nav.classList.remove('scrolled');
+        });
+
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.from(".hero-content", { opacity: 0, y: 50, duration: 1.5 });
+        gsap.from(".stat-box", { scrollTrigger: ".stats", opacity: 0, y: 30, stagger: 0.2, duration: 0.8 });
+        gsap.from(".about-img", { scrollTrigger: ".about-grid", opacity: 0, x: -50, duration: 1 });
+        gsap.from(".about-text", { scrollTrigger: ".about-grid", opacity: 0, x: 50, duration: 1 });
+        gsap.from(".s-card", { scrollTrigger: ".s-grid", opacity: 0, y: 50, stagger: 0.2, duration: 1 });
+
+        // trigger GSAP stagger when why-section enters viewport
+  (function(){
+    const target = document.querySelector('#why');
+    if(!target || !window.gsap) return;
+
+    const obs = new IntersectionObserver((entries, o) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          // fade in wrapper (keeps compatibility with existing animate-on-scroll)
+          target.classList.add('in-view');
+
+          // stagger cards with GSAP
+          const cards = target.querySelectorAll('.why-card');
+          gsap.fromTo(cards, {y:20, opacity:0, scale:0.985}, {y:0, opacity:1, scale:1, duration:0.7, stagger:0.12, ease:'power3.out'});
+          o.unobserve(target);
+        }
+      });
+    }, { threshold: 0.18 });
+
+    obs.observe(target);
+  })();
+
+        // animate-on-scroll: adds .in-view when elements enter viewport
+        (function(){
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        e.target.classList.add('in-view');
+                        obs.unobserve(e.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            document.querySelectorAll('.animate-on-scroll').forEach(el => obs.observe(el));
+        })();
+    </script>
+</body>
+</html>
